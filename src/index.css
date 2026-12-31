@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+@theme {
+  --font-telugu: "Noto Sans Telugu", system-ui, sans-serif;
+  --font-telugu-display: "Ramabhadra", "Noto Sans Telugu", system-ui, sans-serif;
+  --font-en: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* Luminous dark twilight blue palette (not too dark!) */
+  --color-sky-base: #1c3152;
+  --color-sky-mid: #233c63;
+  --color-sky-surface: #26416b;
+  --color-sky-raised: #2c4a79;
+  --color-sky-line: #3c5f94;
+
+  /* Warm festive marigold & candlelight gold */
+  --color-gold: #f6c453;
+  --color-gold-bright: #ffd97d;
+  --color-gold-deep: #d99f2b;
+
+  /* Soft lotus heart rose & ivory inks */
+  --color-heart: #ff8fab;
+  --color-ivory: #f9f5eb;
+  --color-mist: #c9daf0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #1c3152;
+    color: #f9f5eb;
+    font-family: var(--font-telugu);
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #1c3152;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(74, 118, 184, 0.34), transparent 44%),
+      radial-gradient(circle at 82% 18%, rgba(246, 196, 83, 0.12), transparent 36%),
+      radial-gradient(circle at 52% 68%, rgba(62, 102, 163, 0.28), transparent 52%),
+      linear-gradient(180deg, #1f365c 0%, #1c3152 48%, #182b47 100%);
+    background-attachment: fixed;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    outline-color: #f6c453;
+  }
+}
+
+.font-telugu-display {
+  font-family: var(--font-telugu-display);
+  letter-spacing: 0.01em;
+}
+
+.font-telugu {
+  font-family: var(--font-telugu);
+}
+
+.font-en {
+  font-family: var(--font-en);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Soft twinkle animation for ambient night stars (compositor-only) */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.12);
+  }
+}
+
+.star-twinkle {
+  animation: twinkle var(--twinkle-dur, 4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+/* Subtle gentle float for keepsake cards & hero badges */
+@keyframes gentle-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.gentle-bob {
+  animation: gentle-bob 5.5s ease-in-out infinite;
+}
+
+/* Peanut pop badge feedback */
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -20%) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -60%) scale(1.06);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -95%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -130%) scale(0.92);
+  }
+}
+
+.pop-toast {
+  animation: pop-in 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Smooth equal-bar audio indicator */
+@keyframes sound-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.sound-bar {
+  transform-origin: bottom;
+  animation: sound-bar 0.85s ease-in-out infinite;
+}
+
+@keyframes dance-groove {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.015) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-6px) scale(1.028) rotate(-0.35deg);
+  }
+  50% {
+    transform: translateY(0) scale(1.015) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-5px) scale(1.025) rotate(0.35deg);
+  }
+}
+
+.dance-groove-fast {
+  animation: dance-groove 0.88s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.dance-groove-chill {
+  animation: dance-groove 1.64s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+@keyframes music-note-float {
+  0% {
+    opacity: 0;
+    transform: translateY(0) translateX(0) rotate(-10deg) scale(0.85);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(-95px) translateX(10px) rotate(12deg) scale(1.08);
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-195px) translateX(-8px) rotate(-14deg) scale(0.92);
+  }
+}
+
+.music-note-float {
+  animation-name: music-note-float;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-twinkle,
+  .gentle-bob,
+  .sound-bar,
+  .dance-groove-fast,
+  .dance-groove-chill,
+  .music-note-float {
+    animation: none;
+  }
+}

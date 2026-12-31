@@ -1,0 +1,8 @@
+{
+  "name": "Remix తాతయ్య 83వ పుట్టినరోజు వేడుక | Thatha\u0027s 83rd Birthday",
+  "description": "A bilingual Telugu and English interactive 83rd birthday celebration for Thatha featuring fireworks, confetti cannons, glowing hearts, cartoon peanut bursts, a comic with Telugu text-to-speech, and a family memory collage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
